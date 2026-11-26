@@ -48,9 +48,10 @@ assert_no_package "$tmp_dir/gnome.json" hyprland
 assert_no_package "$tmp_dir/gnome.json" sddm
 
 assert_package "$tmp_dir/hyprland.json" hyprland
-assert_service "$tmp_dir/hyprland.json" sddm
-assert_no_package "$tmp_dir/hyprland.json" gnome
+assert_no_package "$tmp_dir/hyprland.json" sddm
 assert_no_package "$tmp_dir/hyprland.json" gdm
+assert_no_package "$tmp_dir/hyprland.json" lightdm
+assert_no_package "$tmp_dir/hyprland.json" gnome
 
 assert_package "$tmp_dir/kde.json" plasma-meta
 assert_service "$tmp_dir/kde.json" sddm
@@ -64,8 +65,6 @@ assert_no_package "$tmp_dir/none.json" gdm
 assert_no_package "$tmp_dir/none.json" sddm
 assert_no_package "$tmp_dir/none.json" lightdm
 
-# Exercise the non-print path: the local repository must be visible while
-# Archinstall runs, then the live Pacman configuration must be restored.
 mkdir -p "$tmp_dir/share/aur-repo"
 cp "$ROOT/packages/"*.list "$tmp_dir/share/"
 touch "$tmp_dir/share/aur-repo/legit-aur.db.tar.gz"

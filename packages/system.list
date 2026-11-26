@@ -1,9 +1,4 @@
-# LEGIT OS system packages (live environment)
-# One package per line. Lines starting with '#' and blank lines are ignored.
-# Concatenated with every packages/*.list by build/build.sh to produce the
-# Archiso package set.
 
-# --- LIVE / ISO BASE (mandatory parts of the archiso releng profile) ---
 base
 linux
 linux-firmware
@@ -15,7 +10,6 @@ pv
 amd-ucode
 intel-ucode
 
-# --- KERNEL / BOOT / FILESYSTEMS (kept from releng, trimmed) ---
 grub
 efibootmgr
 syslinux
@@ -26,13 +20,9 @@ e2fsprogs
 f2fs-tools
 lvm2
 
-# --- INSTALLER ---
 arch-install-scripts
 archinstall
 
-# --- NETWORK ---
-# ca-certificates is required for all HTTPS mirror access from the live
-# environment (curl depends on it being present for TLS verification).
 ca-certificates
 iwd
 wpa_supplicant
@@ -48,7 +38,6 @@ whois
 bind
 traceroute
 
-# --- CORE UTILITIES ---
 sudo
 man-db
 man-pages
@@ -69,19 +58,13 @@ htop
 bat
 ripgrep
 
-# --- EDITOR / TERMINAL COMPATIBILITY ---
-# These packages are system-wide Vim plugins. They do not create or modify
-# ~/.vimrc; NERDTree remains available and vim-devicons supplies its glyphs.
 vim-nerdtree
 vim-devicons
 
-# Expanded by build/build.sh to every current package in Arch's official
-# nerd-fonts group. No terminal or desktop configuration is imposed.
 @nerd-fonts
 noto-fonts
 noto-fonts-emoji
 terminus-font
 
-# --- BROWSER / DOCS ---
 firefox
 chromium

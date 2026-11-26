@@ -1,6 +1,3 @@
-# NetExec 1.5.1 still names Certipy's old Python project. Certipy renamed it
-# to certipy-nxc, so patch only that stale metadata before packaging the
-# security-fixed upstream release.
 
 pkgname=netexec
 pkgver=1.5.1

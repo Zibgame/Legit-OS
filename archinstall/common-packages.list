@@ -1,4 +1,3 @@
-# Packages installed on every LEGIT OS target.
 base-devel
 linux-headers
 networkmanager

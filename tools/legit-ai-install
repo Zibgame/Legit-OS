@@ -1,12 +1,4 @@
 #!/bin/bash
-# LEGIT OS - install the AI coding agents (Codex, Crush, OpenCode).
-#
-# Downloads the official binaries published by each project. No API keys,
-# tokens or session files are created here: each tool must be authenticated
-# by the user inside the terminal. Safe to re-run.
-#
-# Live environment note: the airootfs overlay is a small tmpfs by default,
-# so we enlarge it first when the file system runs out of space.
 set -u
 
 if [ "$(df -k / | tail -n 1 | awk '{print $4}')" -lt 500000 ]; then

@@ -38,10 +38,12 @@ same toolkit without compiling AUR packages on the target.
 
 ## User configuration policy
 
-- No `.zshrc`, `.vimrc`, shell profile or desktop configuration is installed,
-  replaced or edited by the image.
-- Vim, NERDTree and vim-devicons are installed system-wide, so a personal
-  `.vimrc` remains optional and NERDTree icons are available.
+- No `.zshrc` is installed, replaced or edited by the image.
+- The Hyprland choice installs only its minimal Lua configuration, wallpaper
+  and tty1 startup profile; GNOME, KDE, XFCE and terminal-only installations
+  do not receive those files.
+- The Hyprland choice also installs the LEGIT Vim configuration. Vim,
+  NERDTree, vim-devicons and vim-plug are available system-wide.
 - Every font in Arch's official `nerd-fonts` group is installed. The group is
   expanded dynamically during the build so new official Nerd Fonts are picked
   up automatically.

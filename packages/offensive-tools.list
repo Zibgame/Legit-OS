@@ -1,7 +1,4 @@
-# LEGIT OS offensive-security baseline from the official Arch repositories.
-# One package per line. AUR-only modern tools live in aur-tools.list.
 
-# --- DISCOVERY / ENUMERATION / NETWORKING ---
 nmap
 masscan
 rustscan
@@ -22,7 +19,6 @@ net-snmp
 sshpass
 inetutils
 
-# --- WEB / APPLICATION TESTING ---
 gobuster
 nikto
 sqlmap
@@ -30,7 +26,6 @@ wpscan
 zaproxy
 mitmproxy
 
-# --- ACTIVE DIRECTORY / WINDOWS ---
 impacket
 openldap
 samba
@@ -39,7 +34,6 @@ rlwrap
 mariadb-clients
 postgresql
 
-# --- EXPLOITATION / POST-EXPLOITATION ---
 metasploit
 exploitdb
 sshuttle
@@ -50,13 +44,11 @@ nbtscan
 testssl.sh
 sslscan
 
-# --- PASSWORD ATTACKS ---
 hydra
 medusa
 john
 hashcat
 
-# --- WIRELESS / SNIFFING / MITM ---
 aircrack-ng
 bettercap
 wifite
@@ -67,7 +59,6 @@ p0f
 wireshark-qt
 wireshark-cli
 
-# --- REVERSE ENGINEERING / BINARY EXPLOITATION ---
 ghidra
 gdb
 pwndbg
@@ -84,7 +75,6 @@ strace
 valgrind
 yara
 
-# --- FORENSICS / FILE ANALYSIS / MOBILE / CLOUD ---
 foremost
 perl-image-exiftool
 volatility3

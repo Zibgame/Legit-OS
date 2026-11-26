@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-# legit-info - quick environment baseline for LEGIT OS.
 set -euo pipefail
 
 echo "============================================================"

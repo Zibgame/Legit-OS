@@ -1,7 +1,3 @@
-# Maintained locally by build/build.sh - not published to the AUR.
-# Installs the LEGIT OS helper scripts into /usr/local/bin on the installed
-# system: the same helpers the live environment ships (tool inventory, VPN
-# profile manager, wallpaper helper, selective tool deployment).
 pkgname=legit-helpers
 pkgver=2026.11.08
 pkgrel=1

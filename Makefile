@@ -1,25 +1,9 @@
-# LEGIT OS - local ISO build (no CI/CD, no remote build actions).
-# Runs mkarchiso inside an Arch Linux container (Docker Desktop, MINGW64 shell).
-#
-#   make        : build out/LEGIT_OS-<version>-x86_64.iso
-#   make re     : wipe prior output & rebuild the image from scratch
-#   make aur-clean : wipe the compiled-AUR cache (full AUR recompilation)
-#   make vm     : create/refresh the VirtualBox LEGIT-OS VM with the latest ISO
-#                 and boot it (VirtualBox must be installed on the Windows host)
-#
-# Prerequisite once: export the Norton Web/Mail Shield root certificate
-# (SSL-scanning proxy) to D:/Legit-OS/.cache/host-ca.der, e.g.:
-#   Export-Certificate -Cert (Get-Item Cert:\LocalMachine\Root\<THUMBPRINT>) `
-#       -FilePath D:\Legit-OS\.cache\host-ca.der
 
 MSYS_NO_PATHCONV := 1
-# Make the Docker Desktop bin dir visible to the recipe shell (MSYS2 sh does
-# not inherit it), required for docker-credential-desktop etc.
 DockerBin := /c/Program Files/Docker/Docker/resources/bin
 export PATH := $(DockerBin):$(PATH)
 MNT := $(shell cygpath -m "$(CURDIR)" 2>/dev/null || echo "$(CURDIR)")
 IMAGE := legit-os/builder
-# Docker can be absent from the MSYS2 PATH; fall back to Docker Desktop's CLI.
 DOCKER := $(shell sh -c 'command -v docker || echo "/c/Program Files/Docker/Docker/resources/bin/docker.exe"')
 DOCKERFILE := build/Containerfile
 
@@ -41,8 +25,6 @@ RUN := MSYS_NO_PATHCONV=1 "$(DOCKER)" run --rm --privileged \
 
 .PHONY: all re image vm aur-clean
 
-# Wipes the persistent compiled-AUR cache; the next build recompiles every
-# AUR package (use this after upgrading packages/aur-tools.list versions).
 aur-clean:
 	@echo ">>> Clearing compiled AUR cache (D:/Legit-OS/.cache/legit-aur)..."
 	@rm -rf "D:/Legit-OS/.cache/legit-aur"
@@ -60,9 +42,6 @@ re:
 image:
 	MSYS_NO_PATHCONV=1 "$(DOCKER)" build -f "$(DOCKERFILE)" -t $(IMAGE) build/
 
-# --- VIRTUALBOX (create + boot the ISO in a local VM) ---
-# Creates the LEGIT-OS VM profile (UEFI, 8 GB RAM, VMSVGA + 3D, 60 GB disk,
-# DVD with the latest out/*.iso) and starts it in a GUI window.
 VB := $(shell sh -c 'for p in "/d/Other/App/VirtualBox" "/c/Program Files/Oracle/VirtualBox"; do [ -f "$$p/VBoxManage.exe" ] && { echo "$$p/VBoxManage.exe"; exit 0; }; done; command -v VBoxManage')
 VMNAME := LEGIT-OS
 

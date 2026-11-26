@@ -1,9 +1,3 @@
-# Maintained locally by build/build.sh - not published to the AUR.
-# Installs the two AI coding CLIs as global npm packages: OpenAI Codex and
-# OpenCode.  npm runs at build time inside the builder container; node must
-# trust the corporate SSL-scanning proxy (NODE_EXTRA_CA_CERTS), and
-# opencode-ai's postinstall (which fetches the platform binary) must be
-# allowed explicitly.
 pkgname=legit-ai-cli
 pkgver=2026.11.08
 pkgrel=1

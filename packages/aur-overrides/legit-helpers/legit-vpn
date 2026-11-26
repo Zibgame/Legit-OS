@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-# legit-vpn - run or import an OpenVPN profile.
 set -euo pipefail
 
 usage() {

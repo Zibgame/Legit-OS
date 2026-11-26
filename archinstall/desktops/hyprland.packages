@@ -1,8 +1,3 @@
-# Minimal Hyprland desktop: the compositor, a terminal and the desktop
-# plumbing only. No display manager: users log in on the console (tty1) and
-# Hyprland starts through the .bash_profile hook shipped by
-# legit-hyprland-config. No bar, launcher or file manager is imposed - users
-# bring their own dotfiles.
 hyprland
 kitty
 swaybg

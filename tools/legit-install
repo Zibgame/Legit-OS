@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-# legit-install - install LEGIT OS with a user-selected desktop environment.
 set -euo pipefail
 
 ARCHINSTALL_DIR="${LEGIT_ARCHINSTALL_DIR:-/etc/archinstall}"
@@ -83,8 +82,6 @@ done
 command -v jq >/dev/null || { echo "ERROR: jq is required by legit-install." >&2; exit 1; }
 command -v pacman >/dev/null || { echo "ERROR: pacman is required by legit-install." >&2; exit 1; }
 
-# The live environment ships without synced pacman databases; the package
-# assembly below queries them (pacman -Sgq nerd-fonts), so refresh first.
 pacman -Sy --noconfirm >/dev/null 2>&1 || {
     echo "ERROR: pacman -Sy failed - cannot read repository databases." >&2
     exit 1
@@ -174,6 +171,20 @@ echo "  OpenVPN: CLI and NetworkManager plugin included"
 echo
 echo "Disk layout, bootloader, encryption and users are selected in Archinstall."
 echo "AUR packages are installed from the ISO; no compilation is performed."
-echo "The installer does not create .zshrc, .vimrc or desktop configuration files."
+echo "No .zshrc is installed; desktop configuration stays isolated to the selected profile."
 echo
+
+SERPANTINUM_REPO="https://github.com/ilyamiro/serpantinum.git"
+SERPANTINUM_DIR="${HOME}/.serpantinum"
+if [[ -d "$SERPANTINUM_DIR" ]]; then
+    echo ">>> serpantinum already present at $SERPANTINUM_DIR"
+else
+    echo ">>> serpantinum not found; cloning $SERPANTINUM_REPO into $SERPANTINUM_DIR"
+    if git clone --depth 1 "$SERPANTINUM_REPO" "$SERPANTINUM_DIR"; then
+        echo ">>> serpantinum installed."
+    else
+        echo "WARNING: could not clone serpantinum (check network)." >&2
+    fi
+fi
+
 archinstall --config "$TMP_CONFIG" "${ARCHINSTALL_ARGS[@]}"

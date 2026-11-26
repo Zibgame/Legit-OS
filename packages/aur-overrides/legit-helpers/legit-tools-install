@@ -1,6 +1,4 @@
 #!/usr/bin/env bash
-# Install the complete LEGIT toolkit on an existing Arch system.
-# This script installs packages only; it never reads or writes user dotfiles.
 set -euo pipefail
 
 if [[ $EUID -eq 0 ]]; then
